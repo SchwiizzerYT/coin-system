@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  // PostgreSQL ga o'tkazish uchun provider = "postgresql" qilib, DATABASE_URL ni yangilang.
-  provider = "sqlite"
+  // Lokal SQLite ishlatish uchun provider = "sqlite" qilib, DATABASE_URL="file:./dev.db" qo'ying.
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 

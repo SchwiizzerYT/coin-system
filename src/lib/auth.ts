@@ -30,7 +30,8 @@ function hashToken(rawToken: string): string {
 function shouldUseSecureCookie(): boolean {
   if (process.env.COOKIE_SECURE === "true") return true;
   if (process.env.COOKIE_SECURE === "false") return false;
-  return false; // Local HTTP va dev/test muhitida httpOnly cookie to'g'ri ishlashi uchun; HTTPS proksida COOKIE_SECURE=true qo'ying
+  if (process.env.VERCEL === "1") return true;
+  return false; // Local HTTP va dev/test muhitida httpOnly cookie to'g'ri ishlashi uchun
 }
 
 export async function createSession(userId: string): Promise<{
